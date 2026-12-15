@@ -36,10 +36,21 @@
 | PHG_YT_20261116_SHOCK_DIV_MA | 박홍기 · 반도체 충격 1파 · 배당 국면 · 이후 M&A Soft | 2026-11-16 | https://www.youtube.com/watch?v=Ozre8yxGb5M |
 | CONTRARIAN_SOFT_GATE | 역발상 Soft · Fear≠매수 · AND 게이트 이론 | 2026-11 | (로컬) research/strategies/contrarian-soft-gate-theory.md |
 | KAHNEMAN_2011 | Kahneman, Thinking, Fast and Slow | 2011 | (원서) |
+| TAA_VS_STATIC_JII_2021 | Phillips et al. / JII — Static Indexing Beats Tactical Asset Allocation | 2021 | https://doi.org/10.3905/jii.2021.1.100 · 요약 https://www.evidenceinvestor.com/post/tactical-asset-allocation-vs-static-indexing-who-wins |
+| MOLCHANOV_SECTOR_ROT_2024 | Molchanov et al., The myth of business cycle sector rotation | 2024 | https://doi.org/10.1002/ijfe.2882 |
+| PETIT_GEM_1971_2026 | Petit, Global Equities Momentum 1971–2026 (GEM replication) | 2026 | https://papers.ssrn.com/sol3/papers.cfm?abstract_id=7427878 · https://www.globalequitymomentum.com/articles/petit-gem-replication-1971-2026 |
+| MORNINGSTAR_ETF_TURNOVER_2025 | McCann, Do More Trades Mean More Gains for ETF Investors? | 2025 | https://www.morningstar.com/funds/do-more-trades-mean-more-gains-etf-investors |
+| ALLOC_SMARTLY_TAA_2022 | Allocate Smartly, TAA Performance During the 2022 Bear | — | https://allocatesmartly.com/tactical-asset-allocation-performance-during-the-2022-bear-market/ |
+| REGIME_ROT_WORLD_SECTOR_CARD | 세계·섹터 ETF 국면 로테이션 심층 카드 | 2026-12-04 | docs/research/strategies/regime-rotation-world-sector-etf.md |
+| PHG_YT_20261205_IFRS_BASEL | 박홍기 · IFRS18·바젤3 · 현금·배당 Soft | 2026-12-05 | https://www.youtube.com/watch?v=1ZCHPXSDJEw |
+| YT_PARKJONGHOON_PUNCH_20261205 | 박종훈 · 반토막·펀치카드 · 분할·현금 | 2026-12-05 | https://www.youtube.com/watch?v=6VNVFXXpGe8 |
+| PARK_PUNCH_SOFT_SPEC | 박종훈 3축 Soft SoT · 신용경로·복리·HY | 2026-12-07 | docs/PARK_PUNCH_SOFT_SPEC.md |
+| IDEA_SECTOR_KOSPI_CARD | 아이디어·섹터 코스피 관찰 위성 | 2026-12-06 | docs/research/strategies/idea-sector-kospi-satellite.md |
 
 내부 스펙 교차:
 
 - `docs/FACTOR_WEIGHT_LITERATURE_AND_B_SPEC.md`
 - `docs/ECONOMY_COMPASS.md`
 - `docs/FEAR_GREED_SOFT_SPEC.md`
+- `docs/PARK_PUNCH_SOFT_SPEC.md`
 - `docs/CRASH_DEFENSE_REENTRY_SPEC.md`

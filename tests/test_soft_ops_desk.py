@@ -206,6 +206,9 @@ def test_desk_abc_and_disjoint() -> None:
     assert desk.writes_target is False
     assert desk.legend.line_ko
     assert "매도" in desk.legend.line_ko or "순위" in desk.legend.line_ko
+    assert desk.legend.punch_card_ko
+    assert "펀치카드" in desk.legend.punch_card_ko or "파킹" in desk.legend.punch_card_ko
+    assert "펀치카드" in desk.legend.line_ko or "파킹" in desk.legend.line_ko
     assert len(desk.slot_rows) >= 1
     assert desk.hold_rows or True
     assert desk.track_note_ko
@@ -213,6 +216,12 @@ def test_desk_abc_and_disjoint() -> None:
     prop = set(desk.proposal_tickers)
     wait = set(desk.wait_tickers)
     assert prop & wait == set()
+    # Soft 트래킹: 스코어보드를 soft_in으로 올리지 않음 (허위 soft_in 방지)
+    src = (ROOT / "alpha_system" / "ui" / "services" / "soft_ops_desk.py").read_text(
+        encoding="utf-8"
+    )
+    assert "soft_names_from_rows(scoreboard)" not in src
+    assert "soft_names = soft_names_from_rows(soft_rows)" in src
     # 사람 열·우선 = soft_trade_priority 기본안
     if desk.slot_rows:
         assert "사람" in desk.slot_rows[0]

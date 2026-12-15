@@ -42,6 +42,9 @@ class SoftOpsLegend:
     counts_ko: str
     review_only: bool = True
     writes_target: bool = False
+    credit_path: str = ""
+    credit_size_brake: bool = False
+    punch_card_ko: str = ""
 
 
 @dataclass(frozen=True)
@@ -439,6 +442,21 @@ def build_soft_ops_desk(
             held.add(tk)
 
     today_n, hold_lo, hold_hi = _funnel_limits(base)
+    credit_path = ""
+    credit_brake = False
+    try:
+        from alpha_system.economy_compass.credit_path_soft import (
+            build_credit_path_soft_board,
+        )
+        from alpha_system.economy_compass.compound_soft_tags import soft_size_today_cap
+
+        credit_board = build_credit_path_soft_board(base)
+        credit_path = str(credit_board.path)
+        credit_brake = bool(credit_board.size_brake)
+        today_n = soft_size_today_cap(today_n, credit_size_brake=credit_brake)
+    except Exception:  # noqa: BLE001
+        credit_path = ""
+        credit_brake = False
     ma_map = _ma_label_map(base, market)
     chart_map: dict[str, Any] = {}
     try:
@@ -510,6 +528,16 @@ def build_soft_ops_desk(
     held_soft_n = len(soft & held)
     wait_n = len(queue.items)
 
+    punch = (
+        f"펀치카드 · 보유 Soft {hold_lo}–{hold_hi} · 오늘 신규≤{today_n} · "
+        "미집행=현금/단기채 파킹"
+    )
+    credit_bit = ""
+    if credit_path:
+        credit_bit = (
+            f" · 신용경로={credit_path}"
+            + (" 사이즈↓" if credit_brake else "")
+        )
     legend = SoftOpsLegend(
         market=market,
         proposal_n=len(slot_rows),
@@ -523,12 +551,15 @@ def build_soft_ops_desk(
         hold_hi=hold_hi,
         line_ko=(
             "Soft 순위 변동 ≠ 매도 · 보유 출구=배지·월 Review · "
-            f"신규≤{today_n} · 사람·HTS"
+            f"신규≤{today_n} · 사람·HTS · {punch}{credit_bit}"
         ),
         counts_ko=(
             f"{market} · 보유 Soft {held_soft_n} · 슬롯 {len(slot_rows)} · "
             f"관찰 {len(observe_rows)}"
         ),
+        credit_path=credit_path,
+        credit_size_brake=credit_brake,
+        punch_card_ko=punch,
     )
 
     prop_tks = tuple(r["티커"] for r in slot_rows if r.get("티커"))
@@ -551,10 +582,9 @@ def build_soft_ops_desk(
             track_rows_for_table,
         )
 
-        # Soft·보유·스코어보드 이름을 합쳐 티커-only 라벨을 피함
+        # Soft 슬롯만 soft_in · 스코어보드/전 유니버스 넣지 않음(허위 soft_in 방지)
+        # 보유는 held_tickers · 이름은 Soft 행 + 해석기
         soft_names = soft_names_from_rows(soft_rows)
-        soft_names.update(soft_names_from_rows(ops_rows))
-        soft_names.update(soft_names_from_rows(scoreboard))
         track_board = sync_soft_proposal_track(
             base,
             market=market,
@@ -618,6 +648,15 @@ def render_soft_ops_desk(st: Any, desk: SoftOpsDesk) -> None:
     leg = desk.legend
     st.markdown(f"**Soft 운영** · {leg.counts_ko}")
     st.info(leg.line_ko)
+    if leg.punch_card_ko:
+        st.caption(
+            f"{leg.punch_card_ko}"
+            + (
+                f" · 신용경로 Soft={leg.credit_path}"
+                if leg.credit_path
+                else ""
+            )
+        )
     st.caption(
         "읽는 순: 실보유(B) → Soft 슬롯(A) → 관찰(C) → 트래킹(D) · 중기면 B만 HTS · "
         "신호등+수량(종목=100): 🟢사기≤33% · 🟡유지0% · 🟠줄이기25%·환금50% · 🔴전량100% · ⚪보류 · "

@@ -13,6 +13,7 @@ from alpha_system.economy_compass.sleeves import (
     alpha_envelope_line,
     sleeve_bands_for_stage,
 )
+from alpha_system.economy_compass.credit_path_soft import CreditPathSoftBoard
 from alpha_system.economy_compass.fear_greed_soft import FearGreedSoftBoard
 from alpha_system.economy_compass.marks_continuum import (
     MarksContinuumBoard,
@@ -430,6 +431,42 @@ def kospi_valuation_band_html(band) -> str:
     )
 
 
+def spx_200dma_soft_panel_html(board) -> str:
+    """S&P vs 200DMA Soft — 2027H2 arm · Review-only."""
+    tone = str(getattr(board, "status", "missing") or "missing")
+    pct = getattr(board, "pct_vs_ma", None)
+    pct_txt = "—" if pct is None else f"{float(pct):+.1f}%"
+    px = getattr(board, "sp500", None)
+    ma = getattr(board, "ma200", None)
+    px_txt = "—" if px is None else f"{float(px):,.0f}"
+    ma_txt = "—" if ma is None else f"{float(ma):,.0f}"
+    armed = "armed" if getattr(board, "armed", False) else "standby"
+    as_of = str(getattr(board, "as_of", "") or "")
+    as_bit = f" · as_of {_esc(as_of)}" if as_of else ""
+    return (
+        f'<div class="eco-fg eco-fg-tone-{_esc(tone)} eco-spx200-{_esc(armed)}">'
+        '<div class="eco-fg-head">'
+        '<div class="eco-fg-kicker">S&amp;P 200일 · Soft</div>'
+        f'<div class="eco-fg-title">{_esc(str(getattr(board, "title", "") or ""))}</div>'
+        f'<div class="eco-fg-sub">{_esc(str(getattr(board, "source_note", "") or ""))}</div>'
+        "</div>"
+        f'<div class="eco-fg-scoreline">'
+        f'<span class="eco-fg-score">{_esc(pct_txt)}</span>'
+        f'<span class="eco-fg-zone">vs 200일</span>'
+        f'<span class="eco-fg-avail">S&amp;P {_esc(px_txt)} · MA {_esc(ma_txt)}</span>'
+        f"</div>"
+        f'<div class="eco-fg-hint">{_esc(str(getattr(board, "hint", "") or ""))}</div>'
+        f'<div class="eco-fg-detail" style="margin-top:8px">'
+        f'<b>할 일</b> · {_esc(str(getattr(board, "action_ko", "") or ""))}'
+        f"</div>"
+        f'<div class="eco-fg-foot">'
+        f"듀얼 12M과 별개 · 미국 올인 금지(배분·달러채·금) · "
+        f"밸류만으로 Soft 청산 없음{as_bit} · target 불변"
+        "</div>"
+        "</div>"
+    )
+
+
 def fear_greed_soft_panel_html(board: FearGreedSoftBoard) -> str:
     """CNN Fear&Greed Soft checklist — local proxies only, Review-only."""
     score_txt = "—" if board.soft_score is None else f"{board.soft_score:.0f}"
@@ -468,6 +505,37 @@ def fear_greed_soft_panel_html(board: FearGreedSoftBoard) -> str:
         f'<div class="eco-fg-foot">'
         f"원본 참고: {_esc(board.cnn_url)}{as_of} · "
         "합산 Soft≠CNN · 국면식·target·자세 불변"
+        "</div>"
+        "</div>"
+    )
+
+
+def credit_path_soft_panel_html(board: CreditPathSoftBoard) -> str:
+    """HY/CCC persist Soft — size brake only, Review-only."""
+    brake = "사이즈↓" if board.size_brake else "확대트리거아님"
+    hy = "—" if board.hy_last_bp is None else f"{board.hy_last_bp:.0f}bp"
+    delta = (
+        "—"
+        if board.hy_delta_3m_bp is None
+        else f"{board.hy_delta_3m_bp:+.0f}bp"
+    )
+    as_of = f" · as_of {_esc(board.as_of)}" if board.as_of else ""
+    return (
+        f'<div class="eco-fg eco-fg-tone-{_esc(board.tone)}">'
+        '<div class="eco-fg-head">'
+        '<div class="eco-fg-kicker">신용경로 · Soft</div>'
+        f'<div class="eco-fg-title">{_esc(board.title_ko)}</div>'
+        f'<div class="eco-fg-sub">{_esc(board.source_note)}</div>'
+        "</div>"
+        f'<div class="eco-fg-scoreline">'
+        f'<span class="eco-fg-zone">{_esc(board.path)}</span>'
+        f'<span class="eco-fg-chip">{_esc(brake)}</span>'
+        f'<span class="eco-fg-avail">HY {_esc(hy)} · 3mΔ {_esc(delta)}</span>'
+        f"</div>"
+        f'<div class="eco-fg-hint">{_esc(board.hint_ko)}</div>'
+        f'<div class="eco-fg-foot">'
+        f"CCC={_esc(board.ccc_status)} · 완화개월 {int(board.months_easing)}"
+        f"{as_of} · stage·QVM·target 불변"
         "</div>"
         "</div>"
     )
@@ -751,7 +819,7 @@ def alpha_ops_bridge_html(
     ) or (
         '<div class="eco-bridge-act">'
         '<span class="eco-bridge-lab">다음</span>'
-        '<span class="eco-bridge-body">포트폴리오에서 팔기→유지→사기 순으로 Review</span>'
+        '<span class="eco-bridge-body">포트에서 확인→팔→유지→사 순으로 Review</span>'
         "</div>"
     )
     return (

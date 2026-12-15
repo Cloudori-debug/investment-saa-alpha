@@ -16,6 +16,7 @@ from alpha_system.ui.services.economy_compass_board import (
     apply_mean_reversion_sleeve_notes,
     asset_move_board_html,
     compass_with_posture,
+    credit_path_soft_panel_html,
     executable_compact_html,
     fear_greed_soft_panel_html,
     history_panel_html,
@@ -80,6 +81,9 @@ def render_economy(ctx: DashboardContext) -> None:
 
 
 def _render_compass_tab(ctx: DashboardContext) -> None:
+    from alpha_system.economy_compass.credit_path_soft import (
+        build_credit_path_soft_board,
+    )
     from alpha_system.economy_compass.fear_greed_soft import (
         build_fear_greed_soft_board,
     )
@@ -97,6 +101,7 @@ def _render_compass_tab(ctx: DashboardContext) -> None:
     stress = build_bubble_stress_board(cached)
     mean_rev = build_mean_reversion_board(cached, root=ctx.root)
     fear_greed = build_fear_greed_soft_board(cached, root=ctx.root)
+    credit_path = build_credit_path_soft_board(ctx.root, signal=cached)
     marks = build_marks_continuum_board(mean_rev, fear_greed)
     posture_compass = compass_with_posture(
         compass,
@@ -187,6 +192,17 @@ def _render_compass_tab(ctx: DashboardContext) -> None:
         )
     )
     _html(fear_greed_soft_panel_html(fear_greed))
+    st.caption(
+        copy_get(
+            "economy",
+            "credit_path_caption",
+            default=(
+                "신용경로 Soft · HY persist · Soft 사이즈↓만 · "
+                "stage·QVM·target 불변"
+            ),
+        )
+    )
+    _html(credit_path_soft_panel_html(credit_path))
     from alpha_system.economy_compass.spx_200dma_soft import (
         build_spx_200dma_soft_board,
     )
